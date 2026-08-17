@@ -1,70 +1,115 @@
-# Event Finder
+# 🇮🇳 Concert & Festival Finder India
 
-Event Finder is a modern web application built with Next.js that helps users discover and track events in Turkiye.
+A modern Indian event discovery platform for finding concerts, music festivals, EDM nights, rock shows, Bollywood events, stand-up comedy and more.
 
-To see the deployed version [click here](https://events.cgk.dev)
+This project was created as a hands-on learning project by customizing an existing open-source event finder and transforming it into an India-focused event discovery experience.
 
-## Features
+---
 
-- Search and filter events by location, date, and category
-- See event details and link to the ticketing site
-- Responsive design for optimal viewing on all devices
-- Dark/light theme support
+## ✨ Features
 
-## Tech Stack
+### 🇮🇳 India-Focused Experience
 
-- **Framework**: Next.js 15
-- **Styling**: Tailwind CSS
-- **UI Components**: shadcn/ui
-- **API**: Ticketmaster API
-- **Deployment**: Vercel
+- Indian cities and locations
+- India-focused event categories
+- Indian concert and entertainment themes
+- Responsive interface for desktop and mobile
 
-## Getting Started
+### 🎤 Event Categories
 
-### Prerequisites
+The platform currently supports:
 
-- Node.js 18.x or higher
-- npm or yarn package manager
+- 🎤 Concerts
+- 🎪 Music Festivals
+- 🎧 EDM & DJ
+- 🎸 Rock & Alternative
+- 🇮🇳 Bollywood & Indian Music
+- 😂 Stand-ups & Comedy Shows
+- 🎭 Arts & Theatre
 
-### Installation
+### 🔎 Event Search
 
-1. Clone the repository:
+Users can filter events by:
 
-```bash
-git clone https://github.com/cankiziloglu/event-finder.git
-cd event-finder
-```
+- City
+- Category
+- Date range
 
-2. Install dependencies:
+The application then displays matching events in a responsive card layout.
 
-```bash
-npm install
-# or
-yarn install
-```
+### 🃏 Event Cards
 
-3. Set up environment variables:
+Each event card displays:
 
-Create a `.env.local` file in the root directory and add the following variables:
+- Event name
+- Event image
+- Category
+- Venue
+- Date
+- Time
+- Location
+- Event details link
 
-```
-TM_API_KEY=your-Ticketmaster-API-key
-```
+### ❤️ Favorites
 
-4. Run the development server:
+Users can save events to their favorites using the heart button.
 
-```bash
-npm run dev
-# or
-yarn dev
-```
+Favorites are stored in the browser using `localStorage`, so no database or account is required.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 🖼️ Custom Event Images
 
-## Contributing
+The project uses locally stored images for different event categories:
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+- Concert
+- Festival
+- Comedy
+- Rock
+- EDM / DJ
 
-## License
+---
 
-This project is licensed under the GNU GENERAL PUBLIC LICENSE Version 3 - see the LICENSE file for details.
+## 🛠️ Tech Stack
+
+- **Next.js**
+- **React**
+- **TypeScript**
+- **Tailwind CSS**
+- **date-fns**
+- **Lucide React**
+- **Git & GitHub**
+- **Browser localStorage**
+
+---
+
+## 📂 Project Structure
+
+```text
+event-finder/
+│
+├── api/
+│   ├── api.ts
+│   ├── cities.json
+│   ├── classifications.json
+│   └── demo-events.ts
+│
+├── app/
+│   ├── events/
+│   │   ├── event-results.tsx
+│   │   └── event-row.tsx
+│   ├── layout.tsx
+│   └── page.tsx
+│
+├── components/
+│   └── search-form.tsx
+│
+├── public/
+│   ├── concert image
+│   ├── festival image
+│   ├── comedy image
+│   ├── rock image
+│   └── EDM image
+│
+├── lib/
+│
+├── package.json
+└── README.md

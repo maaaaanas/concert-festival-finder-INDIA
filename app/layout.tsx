@@ -1,37 +1,34 @@
-import { inter, noto_serif } from './fonts/fonts';
-import { ThemeProvider } from '@/components/theme-provider';
-import { Header } from '@/components/header';
-import './globals.css';
-import Footer from '@/components/footer';
 
-export const metadata = {
-  title: 'Event Finder App',
-  description: 'Find events in your city',
-};
+import type { Metadata } from 'next'
+import './globals.css'
+import { Header } from '@/components/header'
+import { ThemeProvider } from '@/components/theme-provider'
+
+export const metadata: Metadata = {
+  title: 'LiveFind India — Concerts & Festivals',
+  description:
+    'Discover concerts, festivals, live music and unforgettable events happening across India.',
+}
 
 export default function RootLayout({
   children,
-}: {
-  children: React.ReactNode;
-}) {
+}: Readonly<{
+  children: React.ReactNode
+}>) {
   return (
-    <html
-      lang='en'
-      className={`${inter.variable} ${noto_serif.variable}`}
-      suppressHydrationWarning
-    >
-      <body className={`min-h-screen flex flex-col ${inter.className}`}>
+    <html lang="en" suppressHydrationWarning>
+      <body>
         <ThemeProvider
-          attribute='class'
-          defaultTheme='system'
-          enableSystem={true}
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
           disableTransitionOnChange
         >
           <Header />
-          <main className='flex-grow'>{children}</main>
-          <Footer />
+          {children}
         </ThemeProvider>
       </body>
     </html>
-  );
+  )
 }
+

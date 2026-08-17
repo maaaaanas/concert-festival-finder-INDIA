@@ -29,7 +29,18 @@ export function SearchForm() {
     e.preventDefault();
     const searchParams = new URLSearchParams();
     if (city) searchParams.set('city', city);
-    if (category) searchParams.set('category', category);
+    if (category) {
+  const selectedCategory = categories.find(
+    (cat) => cat.value === category
+  );
+
+  if (selectedCategory) {
+    searchParams.set(
+      'category',
+      selectedCategory.classificationId
+    );
+  }
+}   
     if (date?.from) searchParams.set('startDateTime', date.from.toISOString());
     if (date?.to) searchParams.set('endDateTime', date.to.toISOString());
 
